@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Robo Relic Rangers</title>
+  <!-- Google Fonts: Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #111;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* Hero Section */
+    .hero {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: url('hero-bg.jpg') center/cover no-repeat;
+      position: relative;
+      text-align: center;
+    }
+
+    .overlay h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: #ff6600;
+      text-shadow:
+        0 0 5px #ff6600,
+        0 0 10px #ff6600,
+        0 0 20px #ff6600,
+        0 0 40px #ff6600,
+        0 0 80px #ff6600;
+      animation: neonPulse 2s infinite alternate;
+    }
+
+    @keyframes neonPulse {
+      from {
+        text-shadow:
+          0 0 5px #ff6600,
+          0 0 10px #ff6600,
+          0 0 20px #ff6600,
+          0 0 40px #ff6600,
+          0 0 80px #ff6600;
+      }
+      to {
+        text-shadow:
+          0 0 2px #ff6600,
+          0 0 5px #ff6600,
+          0 0 10px #ff6600,
+          0 0 20px #ff6600,
+          0 0 40px #ff6600;
+      }
+    }
+
+    .overlay p {
+      font-size: 1.2rem;
+    }
+
+    /* Scroll Down Arrow */
+    .scroll-down {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 2rem;
+      color: #fff;
+      cursor: pointer;
+      animation: bounce 1.5s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translate(-50%, 0); }
+      50% { transform: translate(-50%, -10px); }
+    }
+
+    /* Scroll Section */
+    .scroll-section {
+      padding: 4rem 2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .feature {
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      background: #222;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .feature h2 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+      color: #ff6600;
+    }
+
+    button {
+      background: #ff4d4d;
+      border: none;
+      padding: 0.8rem 1.5rem;
+      border-radius: 30px;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      background: #ff1a1a;
+      transform: scale(1.05);
+    }
+
+    /* Target Sections */
+    section.content {
+      padding: 5rem 2rem;
+      text-align: center;
+    }
+
+    section.content h1 {
+      font-size: 2.5rem;
+      color: #ff6600;
+      margin-bottom: 1.5rem;
+      text-shadow: 0 0 10px #ff6600;
+    }
+
+    section.content p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+/* Screen system */
+.screen {
+  display: none;          /* hide all screens by default */
+  min-height: 100vh;
+  padding: 3rem;
+}
+
+.screen.active {
+  display: block;         /* only the active one shows */
+}
+  function showScreen(id) {
+    document.querySelector('.hero').style.display = (id==='home') ? 'flex' : 'none';
+    document.querySelector('.scroll-section').style.display = (id==='home') ? 'block' : 'none';
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    if(id!=='home') {
+      document.getElementById(id).classList.add('active');
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+  }
+
+  </style>
+</head>
+<body>
+  <!-- Hero Section -->
+  <section class="hero center">
+    <div class="card overlay">
+      <h1>Robo Relic Rangers</h1>
+      <p>Scroll down to explore.</p>
+    </div>
+    <div class="scroll-down" onclick="document.getElementById('scrollTarget').scrollIntoView({behavior:'smooth'})">
+      ⌄
+    </div>
+  </section>
+
+  <!-- Button Section -->
+  <section id="scrollTarget" style="background:url('hero-bg.jpg') center/cover no-repeat; padding:3rem; text-align:center;">
+<h1>Choose where to go:</h1>
+<p> </p>
+    <button onclick="loadScreen('progress')">View Progress</button>
+    <button onclick="loadScreen('members')">View Members</button>
+  </section>
+
+  <script>
+    function loadScreen(screen) {
+      let content = '';
+      if (screen === 'progress') {
+        content = `
+          <section style="min-height:100vh; background:#222; padding:3rem; text-align:center;">
+            <h1>Our Progress</h1>
+            <p>Milestones, achievements, and updates about the Robo Relic Rangers journey.</p>
+            <button onclick="location.reload()">⬅ Back to Home</button>
+          </section>`;
+      }
+      if (screen === 'members') {
+        content = `
+          <section style="min-height:100vh; background:#333; padding:3rem; text-align:center;">
+            <h1>Meet Our Members</h1>
+            <div>⚡ Member 1 - Role</div>
+            <div>⚡ Member 2 - Role</div>
+            <div>⚡ Member 3 - Role</div>
+            <button onclick="location.reload()">⬅ Back to Home</button>
+          </section>`;
+      }
+      document.body.innerHTML = content; // replace entire page
+    }
+  </script>
+</body>
+</html>
